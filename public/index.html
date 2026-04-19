@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1>Task Manager</h1>
+          <p class="subtle">Express + Mongoose + Vanilla JS</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="newTaskBtn" type="button">New task</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="filters">
+          <div class="field">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" placeholder="title, description, tags..." />
+          </div>
+
+          <div class="field">
+            <label for="statusSelect">Status</label>
+            <select id="statusSelect">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="prioritySelect">Priority</label>
+            <select id="prioritySelect">
+              <option value="">Any</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sortSelect">Sort</label>
+            <select id="sortSelect">
+              <option value="updatedAt:desc">Recently updated</option>
+              <option value="createdAt:desc">Newest</option>
+              <option value="dueDate:asc">Due date</option>
+              <option value="priority:desc">Priority</option>
+              <option value="title:asc">Title</option>
+            </select>
+          </div>
+
+          <div class="filters-actions">
+            <button class="btn btn-secondary" id="refreshBtn" type="button">Refresh</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="toolbar">
+          <div class="counts" id="counts"></div>
+          <div class="toast subtle" id="toast" aria-live="polite"></div>
+        </div>
+
+        <div class="list" id="taskList"></div>
+        <div class="empty subtle" id="emptyState" hidden>No tasks yet.</div>
+      </section>
+    </div>
+
+    <dialog class="dialog" id="taskDialog">
+      <form method="dialog" class="dialog-body" id="taskForm">
+        <div class="dialog-header">
+          <h2 id="dialogTitle">New Task</h2>
+          <button class="icon-btn" value="cancel" type="button" id="closeDialogBtn" aria-label="Close">
+            ✕
+          </button>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="titleInput">Title</label>
+            <input id="titleInput" required maxlength="120" />
+          </div>
+
+          <div class="field">
+            <label for="priorityInput">Priority</label>
+            <select id="priorityInput">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dueDateInput">Due date</label>
+            <input id="dueDateInput" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="tagsInput">Tags</label>
+            <input id="tagsInput" placeholder="comma separated (e.g. work, urgent)" />
+          </div>
+
+          <div class="field field-wide">
+            <label for="descriptionInput">Description</label>
+            <textarea id="descriptionInput" rows="5" maxlength="2000" placeholder="Optional"></textarea>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <button class="btn btn-secondary" type="button" id="deleteBtn" hidden>Delete</button>
+          <div class="spacer"></div>
+          <button class="btn btn-secondary" type="button" id="cancelBtn">Cancel</button>
+          <button class="btn" id="saveBtn" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+
